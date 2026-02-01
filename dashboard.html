@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EcoPulse Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">EcoPulse</div>
+</nav>
+
+<header class="hero small">
+  <h1>Dashboard</h1>
+  <p>Automatic Digital Carbon Monitoring</p>
+</header>
+
+<section>
+  <div class="card-container">
+    <div class="card">
+      <label>Cloud Storage (GB)</label>
+      <input id="storage" type="number">
+    </div>
+
+    <div class="card">
+      <label>Email Count</label>
+      <input id="emails" type="number">
+    </div>
+
+    <div class="card">
+      <label>Streaming (hrs/day)</label>
+      <input id="stream" type="number">
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:20px;">
+    <button class="btn" onclick="calculate()">Calculate</button>
+    <a href="report.html" class="btn">View Report</a>
+  </div>
+</section>
+
+<section>
+  <div class="card-container">
+    <div class="card">🌍 <span id="result">0</span></div>
+    <div class="card">🏷 <span id="badge">---</span></div>
+    <div class="card">💡 <span id="tips">---</span></div>
+  </div>
+
+  <div class="card" style="max-width:500px;margin:30px auto;">
+    <div class="meter"><div id="meterFill"></div></div>
+    <p id="equivalent"></p>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">📈 Progress Over Time</h2>
+  <div class="card" style="max-width:800px;margin:auto;">
+    <canvas id="progressChart"></canvas>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">📊 Weekly Comparison</h2>
+
+  <div class="card-container">
+    <div class="card">
+      <h3>This Week</h3>
+      <p id="thisWeek">--</p>
+    </div>
+
+    <div class="card">
+      <h3>Last Week</h3>
+      <p id="lastWeek">--</p>
+    </div>
+
+    <div class="card">
+      <h3>Change</h3>
+      <p id="weekChange">--</p>
+    </div>
+  </div>
+</section>
+
+<script src="auto.js"></script>
+<script src="calculator.js"></script>
+
+</body>
+</html>

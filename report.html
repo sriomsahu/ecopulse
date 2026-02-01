@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EcoPulse Report</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar"><div class="logo">EcoPulse</div></nav>
+
+<header class="hero small"><h1>Digital Carbon Report</h1></header>
+
+<section>
+  <div class="card" style="max-width:600px;margin:auto;">
+    <p id="report"></p>
+    <br>
+    <button class="btn" onclick="window.print()">Print</button>
+  </div>
+</section>
+
+<script>
+const h = JSON.parse(localStorage.getItem("ecoHistory"))||[];
+report.innerHTML = h.length
+ ? `Entries: ${h.length}<br>Latest: ${h[h.length-1].value.toFixed(4)} kg CO₂/year`
+ : "No data available.";
+</script>
+
+</body>
+</html>
